@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAPPY - Pavement Marking Detection</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🛣️</div>
+            <h1>MAPPY</h1>
+            <span class="subtitle">Pavement Marking Detection</span>
+        </div>
+        <div class="controls">
+            <button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
+            <button class="btn btn-primary" id="detectBtn">🔍 Detect Markings</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="map"></div>
+        
+        <div class="sidebar">
+            <!-- Status Panel -->
+            <div class="panel">
+                <div class="panel-title">📊 Status</div>
+                <div class="status ready" id="statusBox">
+                    <span class="status-icon">✅</span>
+                    <span id="statusText">Ready - Click "Detect Markings"</span>
+                </div>
+                <div class="zoom-info" id="zoomInfo">Zoom: 19</div>
+            </div>
+
+            <!-- Detection Area Info -->
+            <div class="panel">
+                <div class="panel-title">📍 Detection Area</div>
+                <div class="instructions">
+                    <p><strong>Location:</strong> Los Angeles, CA</p>
+                    <p><strong>Mode:</strong> Full visible area</p>
+                    <p style="margin-top: 10px;">Click <strong>"Detect Markings"</strong> to analyze all pavement markings visible on screen.</p>
+                    <p style="margin-top: 5px; font-size: 0.85em; opacity: 0.8;">Pan around to find areas with clear lane markings, crosswalks, or parking lines.</p>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="panel" id="statsPanel" style="display: none;">
+                <div class="panel-title">📈 Detection Results</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalMarkings">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="solidLines">0</div>
+                        <div class="stat-label">Solid Lines</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="dashedLines">0</div>
+                        <div class="stat-label">Dashed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="crosswalks">0</div>
+                        <div class="stat-label">Crosswalks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend Panel -->
+            <div class="panel">
+                <div class="panel-title">🎨 Legend</div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #00FF00;"></div>
+                        <span>Solid Lane Lines</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFFF00;"></div>
+                        <span>Dashed Lane Lines</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF00FF;"></div>
+                        <span>Crosswalks</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF0000;"></div>
+                        <span>Stop Lines</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFC800;"></div>
+                        <span>Yellow Lines</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detections List -->
+            <div class="panel" id="detectionsPanel" style="display: none;">
+                <div class="panel-title">🎯 Detected Markings</div>
+                <div class="detections-list" id="detectionsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">Processing...</div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
